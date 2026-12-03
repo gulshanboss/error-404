@@ -7,29 +7,33 @@ const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
 
+// यहाँ फिक्स यूज़रनेम और पासवर्ड सेट है
+const FIXED_USERNAME = "Boss";
+const FIXED_PASSWORD = "Hacker";
+
 app.use(express.static(path.join(__dirname, 'public')));
 
 io.on('connection', (socket) => {
-    console.log('एक नया यूज़र जुड़ा:', socket.id);
-
-    socket.on('join-room', (roomCode) => {
-        socket.join(roomCode);
-        console.log(`यूज़र ${socket.id} रूम ${roomCode} में शामिल हुआ`);
+    socket.on('join-room', (data) => {
+        if (data && data.username === FIXED_USERNAME && data.password === FIXED_PASSWORD) {
+            socket.join(FIXED_PASSWORD);
+            socket.emit('auth-success');
+        } else {
+            socket.emit('auth-error', 'गलत यूज़रनेम या पासवर्ड! अंदर जाने की अनुमति नहीं है।');
+        }
     });
 
     socket.on('send-message', (data) => {
-        io.to(data.room).emit('receive-message', {
-            sender: data.sender,
-            text: data.text
-        });
-    });
-
-    socket.on('disconnect', () => {
-        console.log('यूज़र चला गया:', socket.id);
+        if (data.room === FIXED_PASSWORD) {
+            io.to(FIXED_PASSWORD).emit('receive-message', {
+                sender: data.sender,
+                text: data.text
+            });
+        }
     });
 });
 
 const PORT = process.env.PORT || 3000;
 server.listen(PORT, () => {
-    console.log(`ERROR 404 सर्वर चल रहा है: http://localhost:${PORT}`);
+    console.log(`Server running on port ${PORT}`);
 });
