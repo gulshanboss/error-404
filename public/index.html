@@ -5,42 +5,87 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ERROR 404 - Private Encrypted Chat</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Courier New', Courier, monospace; }
-        body { background: #020804; color: #00ff41; display: flex; justify-content: center; align-items: center; height: 100vh; }
-        .box { background: #061209; padding: 25px; border-radius: 12px; border: 1px solid #00ff41; width: 92%; max-width: 430px; box-shadow: 0 0 25px rgba(0, 255, 65, 0.25); }
-        h1 { color: #00ff41; text-align: center; margin-bottom: 5px; letter-spacing: 3px; text-shadow: 0 0 10px rgba(0, 255, 65, 0.7); }
-        p.sub { text-align: center; font-size: 12px; color: #00b32d; margin-bottom: 20px; }
-        input { width: 100%; padding: 12px; margin-bottom: 12px; border-radius: 6px; border: 1px solid #008f11; background: #020804; color: #00ff41; outline: none; font-size: 14px; }
-        input::placeholder { color: #00661a; }
-        input:focus { border-color: #00ff41; box-shadow: 0 0 8px rgba(0, 255, 65, 0.4); }
-        button { width: 100%; padding: 12px; border: none; border-radius: 6px; background: #00ff41; color: #020804; font-weight: bold; font-size: 15px; cursor: pointer; letter-spacing: 1px; }
-        button:hover { background: #00cc33; box-shadow: 0 0 12px rgba(0, 255, 65, 0.6); }
-        #chat-screen { display: none; flex-direction: column; height: 82vh; }
-        #messages { flex: 1; overflow-y: auto; border: 1px solid #008f11; border-radius: 8px; padding: 12px; margin-bottom: 12px; background: #020804; display: flex; flex-direction: column; gap: 10px; }
-        .msg { padding: 10px 14px; border-radius: 8px; background: #0a2912; border: 1px solid #00ff41; color: #00ff41; word-wrap: break-word; max-width: 85%; align-self: flex-start; box-shadow: 0 0 8px rgba(0, 255, 65, 0.15); }
-        .msg.mine { background: #003b14; align-self: flex-end; border-color: #39ff14; }
-        .msg strong { color: #80ff9f; font-size: 11px; display: block; margin-bottom: 4px; text-transform: uppercase; }
-        .send-box { display: flex; gap: 8px; }
-        .send-box input { margin-bottom: 0; }
-        .send-box button { width: auto; padding: 0 20px; }
+        body {
+            background-color: #0d1117;
+            color: #00ff41;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        #login-screen, #chat-screen {
+            border: 2px solid #00ff41;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.3);
+            background-color: #161b22;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+        #chat-screen {
+            display: none;
+            flex-direction: column;
+            height: 80vh;
+        }
+        h2 { margin-top: 0; letter-spacing: 2px; }
+        .subtitle { font-size: 12px; color: #8b949e; margin-bottom: 20px; }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: #0d1117;
+            border: 1px solid #00ff41;
+            color: #00ff41;
+            border-radius: 5px;
+            box-sizing: border-box;
+            outline: none;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #00ff41;
+            color: #0d1117;
+            border: none;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover { background: #00cc33; }
+        #messages {
+            flex: 1;
+            overflow-y: auto;
+            border: 1px solid #30363d;
+            padding: 10px;
+            margin-bottom: 10px;
+            text-align: left;
+            background: #0d1117;
+            border-radius: 5px;
+        }
+        .msg { margin-bottom: 8px; word-wrap: break-word; }
+        .input-area { display: flex; gap: 8px; }
+        .input-area input { margin: 0; }
+        .input-area button { width: auto; margin: 0; padding: 0 20px; }
     </style>
 </head>
 <body>
 
-    <div class="box" id="login-screen">
-        <h1>ERROR 404</h1>
-        <p class="sub">[ 100% PRIVATE • NO LOGS • SECRET ROOM ]</p>
-        <input type="text" id="username" placeholder="अपना सीक्रेट नाम लिखें..." required>
-        <input type="password" id="room-code" placeholder="सीक्रेट रूम पासवर्ड डालें..." required>
-        <button onclick="joinChat()">ENTER PRIVATE ROOM</button>
+    <div id="login-screen">
+        <h2>ERROR 404</h2>
+        <div class="subtitle">[ 100% PRIVATE • NO LOGS • SECRET ROOM ]</div>
+        <input type="text" id="username" placeholder="अपना सीक्रेट नाम लिखें...">
+        <input type="password" id="room-code" placeholder="सीक्रेट रूम पासवर्ड डालें...">
+        <button onclick="joinRoom()">ENTER PRIVATE ROOM</button>
     </div>
 
-    <div class="box" id="chat-screen">
-        <h1>ERROR 404</h1>
-        <p class="sub" id="room-title">[ PRIVATE CHANNEL ACTIVE ]</p>
+    <div id="chat-screen">
+        <h3>ERROR 404 - SECURE CHAT</h3>
         <div id="messages"></div>
-        <div class="send-box">
-            <input type="text" id="msg-input" placeholder="प्राइवेट मैसेज लिखें..." onkeypress="if(event.key==='Enter') sendMessage()">
+        <div class="input-area">
+            <input type="text" id="msg-input" placeholder="मैसेज लिखें..." onkeypress="if(event.key==='Enter') sendMessage()">
             <button onclick="sendMessage()">SEND</button>
         </div>
     </div>
@@ -48,34 +93,51 @@
     <script src="/socket.io/socket.io.js"></script>
     <script>
         const socket = io();
-        let myName = '';
-        let myRoom = '';
+        let currentUser = '';
+        let currentRoom = '';
 
-        function joinChat() {
-            myName = document.getElementById('username').value.trim();
-            myRoom = document.getElementById('room-code').value.trim();
-            if (!myName || !myRoom) return alert('नाम और सीक्रेट पासवर्ड दोनों डालें!');
+        function joinRoom() {
+            const user = document.getElementById('username').value.trim();
+            const pass = document.getElementById('room-code').value.trim();
 
-            socket.emit('join-room', myRoom);
+            if (!user || !pass) {
+                alert('कृपया यूज़रनेम और पासवर्ड दोनों डालें!');
+                return;
+            }
+
+            currentUser = user;
+            currentRoom = pass;
+            socket.emit('join-room', { username: user, password: pass });
+        }
+
+        socket.on('auth-success', () => {
             document.getElementById('login-screen').style.display = 'none';
             document.getElementById('chat-screen').style.display = 'flex';
-        }
+        });
+
+        socket.on('auth-error', (msg) => {
+            alert(msg);
+        });
 
         function sendMessage() {
             const input = document.getElementById('msg-input');
             const text = input.value.trim();
-            if (!text) return;
-
-            socket.emit('send-message', { room: myRoom, sender: myName, text: text });
-            input.value = '';
+            if (text) {
+                socket.emit('send-message', {
+                    room: currentRoom,
+                    sender: currentUser,
+                    text: text
+                });
+                input.value = '';
+            }
         }
 
         socket.on('receive-message', (data) => {
             const messagesDiv = document.getElementById('messages');
-            const div = document.createElement('div');
-            div.className = 'msg' + (data.sender === myName ? ' mine' : '');
-            div.innerHTML = `<strong>> ${data.sender}</strong>${data.text}`;
-            messagesDiv.appendChild(div);
+            const msgElement = document.createElement('div');
+            msgElement.className = 'msg';
+            msgElement.innerHTML = `<strong>${data.sender}:</strong> ${data.text}`;
+            messagesDiv.appendChild(msgElement);
             messagesDiv.scrollTop = messagesDiv.scrollHeight;
         });
     </script>
